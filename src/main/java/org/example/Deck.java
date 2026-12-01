@@ -8,21 +8,19 @@ import java.util.Random;
 public class Deck {
 
     private final List<Card> cards;
-    private final Random random;
 
     public Deck(long seed) {
         this(new Random(seed));
     }
 
     public Deck(Random random) {
-        this.random = random;
         this.cards = new ArrayList<>(24);
         for (Suit suit : Suit.values()) {
             for (Rank rank : Rank.values()) {
                 cards.add(new Card(suit, rank));
             }
         }
-        Collections.shuffle(cards, this.random);
+        Collections.shuffle(cards, random);
     }
 
     public int size() {
