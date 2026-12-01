@@ -1,4 +1,4 @@
-package main.java.org.example;
+    package main.java.org.example;
 
 /** Недопустимый ход: бросается фазами при нарушении правил. */
 public class InvalidMoveException extends RuntimeException {

@@ -20,6 +20,10 @@ public class GameState {
     private Suit trump;
     private int roundNumber;
 
+    private int currentPlayerIndex;
+    private int auctionWinnerIndex;
+    private int currentBid;
+
     private GamePhase currentPhase;
 
     public GameState(long seed) {
@@ -32,6 +36,9 @@ public class GameState {
         this.deck = new Deck(this.random);
         this.roundNumber = 1;
         this.currentPhase = new DealPhase();
+        this.currentPlayerIndex = 0;
+        this.auctionWinnerIndex = -1;
+        this.currentBid = 0;
     }
 
     public Random getRandom() {
@@ -72,5 +79,37 @@ public class GameState {
 
     public void setCurrentPhase(GamePhase phase) {
         this.currentPhase = phase;
+    }
+
+    public int getCurrentPlayerIndex() {
+        return currentPlayerIndex;
+    }
+
+    public void setCurrentPlayerIndex(int i) {
+        this.currentPlayerIndex = i;
+    }
+
+    public int getAuctionWinnerIndex() {
+        return auctionWinnerIndex;
+    }
+
+    public void setAuctionWinnerIndex(int i) {
+        this.auctionWinnerIndex = i;
+    }
+
+    public int getCurrentBid() {
+        return currentBid;
+    }
+
+    public void setCurrentBid(int b) {
+        this.currentBid = b;
+    }
+
+    public List<Card> getPrikup() {
+        return prikup;
+    }
+
+    public void setPrikup(List<Card> prikup) {
+        this.prikup = prikup;
     }
 }

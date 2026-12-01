@@ -3,6 +3,8 @@ package test.java;
 import main.java.org.example.*;
 import main.java.org.example.phases.*;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 
 import java.util.List;
 
@@ -53,5 +55,16 @@ class PhaseSkeletonTest {
         for (GamePhase p : phases) {
             assertInstanceOf(String.class, p.getName());
         }
+    }
+
+    @Test
+    void dealGivesSevenCardsEach() {
+        GameState state = new GameState(42L);
+        new DealPhase().handle(state, new PassMove());
+        for (Player p : state.getPlayers()) {
+            assertEquals(7, p.getHand().size());
+        }
+        assertEquals(3, state.getPrikup().size());
+        assertNotNull(state.getTrump());
     }
 }
