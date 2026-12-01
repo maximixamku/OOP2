@@ -6,16 +6,16 @@ public enum Suit {
     DIAMONDS("бубны", true),
     HEARTS("черви", true);
 
-    private final String russianName;
+    private final String Name;
     private final boolean red;
 
-    Suit(String russianName, boolean red) {
-        this.russianName = russianName;
+    Suit(String Name, boolean red) {
+        this.Name = Name;
         this.red = red;
     }
 
-    public String getRussianName() {
-        return russianName;
+    public String getName() {
+        return Name;
     }
 
     public boolean isRed() {
