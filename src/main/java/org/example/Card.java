@@ -1,15 +1,13 @@
 package main.java.org.example;
 
-import java.util.Objects;
-
 public final class Card {
 
     private final Suit suit;
     private final Rank rank;
 
     public Card(Suit suit, Rank rank) {
-        this.suit = Objects.requireNonNull(suit, "suit");
-        this.rank = Objects.requireNonNull(rank, "rank");
+        this.suit = suit;
+        this.rank = rank;
     }
 
     public Suit getSuit() {
