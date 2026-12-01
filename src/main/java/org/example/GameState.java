@@ -1,5 +1,7 @@
 package main.java.org.example;
 
+import main.java.org.example.phases.DealPhase;
+
 import java.util.List;
 import java.util.Random;
 
@@ -18,6 +20,8 @@ public class GameState {
     private Suit trump;
     private int roundNumber;
 
+    private GamePhase currentPhase;
+
     public GameState(long seed) {
         this.random = new Random(seed);
         this.players = List.of(
@@ -27,6 +31,7 @@ public class GameState {
         );
         this.deck = new Deck(this.random);
         this.roundNumber = 1;
+        this.currentPhase = new DealPhase();
     }
 
     public Random getRandom() {
@@ -45,6 +50,10 @@ public class GameState {
         this.deck = deck;
     }
 
+    public Suit getTrump() {
+        return trump;
+    }
+
     public void setTrump(Suit trump) {
         this.trump = trump;
     }
@@ -55,5 +64,13 @@ public class GameState {
 
     public void incrementRound() {
         this.roundNumber++;
+    }
+
+    public GamePhase getCurrentPhase() {
+        return currentPhase;
+    }
+
+    public void setCurrentPhase(GamePhase phase) {
+        this.currentPhase = phase;
     }
 }
